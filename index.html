@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas, Syrena 🐸</title>
+<meta name="theme-color" content="#ffe4ef">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #6a4b5e;
+    --ink-soft: #a08597;
+    --frog: #a9dca0;
+    --frog-dark: #8cc985;
+    --belly: #e6f6d3;
+    --line: #3f4a3e;
+    --blush: #ffadc0;
+    --hat: #ff9aaa;
+    --mouth: #6e2f4c;
+    --tongue: #ff8fab;
+    --font: "Gaegu", "ZCOOL KuaiLe", "Comic Sans MS", system-ui, sans-serif;
+    --font-zh: "ZCOOL KuaiLe", "Gaegu", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    min-height: 100dvh;
+    font-family: var(--font);
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255, 214, 231, .9), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(214, 236, 255, .9), transparent 42%),
+      radial-gradient(circle at 50% 95%, rgba(222, 247, 214, .95), transparent 50%),
+      linear-gradient(170deg, #ffe4ef 0%, #fbefff 45%, #e6f4ff 75%, #eafbe9 100%);
+    background-attachment: fixed;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ---------- lights ---------- */
+  #lights { position: fixed; top: 0; left: 0; right: 0; height: 70px; pointer-events: none; z-index: 2; }
+  #lights svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .bulb {
+    position: absolute; width: 14px; height: 20px; margin-left: -7px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: var(--c);
+    box-shadow: 0 0 12px 3px var(--c);
+    transform-origin: 50% -4px;
+    transform: rotate(var(--r));
+    animation: twinkle 2.4s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+  .bulb::before {
+    content: ""; position: absolute; top: -5px; left: 3px; width: 8px; height: 7px;
+    border-radius: 2px; background: #c9b8c4;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; box-shadow: 0 0 14px 4px var(--c); }
+    50% { opacity: .55; box-shadow: 0 0 4px 0 var(--c); }
+  }
+
+  /* ---------- snow ---------- */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .flake {
+    position: absolute; top: -20px; border-radius: 50%;
+    background: var(--c); opacity: .85;
+    animation: fall var(--t) linear infinite;
+    animation-delay: var(--d);
+  }
+  .flake.star { background: none; color: var(--c); line-height: 1; }
+  @keyframes fall {
+    0% { transform: translate(0, -5vh) rotate(0deg); }
+    50% { transform: translate(var(--x), 50vh) rotate(180deg); }
+    100% { transform: translate(0, 105vh) rotate(360deg); }
+  }
+
+  /* ---------- layout ---------- */
+  main {
+    position: relative; z-index: 3;
+    min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 70px 16px 60px;
+    text-align: center;
+  }
+  h1 {
+    margin: 0; font-weight: 700;
+    font-size: clamp(32px, 8.4vw, 64px);
+    line-height: 1;
+    color: #ff8fab;
+    text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(255, 143, 171, .25);
+    letter-spacing: .5px;
+  }
+  .sub {
+    margin: 8px 0 0;
+    font-family: var(--font-zh);
+    font-size: clamp(20px, 5vw, 28px);
+    color: #8fbf8a;
+    text-shadow: 2px 2px 0 #fff;
+  }
+
+  #frog-btn {
+    margin: clamp(8px, 3vh, 28px) 0 0;
+    padding: 0; border: 0; background: none; cursor: pointer;
+    width: min(82vw, 380px, 50vh);
+    transition: transform .2s cubic-bezier(.3, 1.6, .5, 1);
+    outline: none;
+  }
+  #frog-btn:hover { transform: scale(1.03) rotate(-1deg); }
+  #frog-btn:active { transform: scale(.95); }
+  #frog-btn:focus-visible { outline: 3px dashed #ffb3c6; outline-offset: 6px; border-radius: 30px; }
+  #frog { display: block; width: 100%; height: auto; overflow: visible; }
+
+  .hint {
+    margin-top: 6px;
+    font-size: clamp(20px, 5vw, 26px);
+    color: var(--ink-soft);
+    animation: bob 1.6s ease-in-out infinite;
+  }
+  .hint .zh { font-family: var(--font-zh); font-size: .9em; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+  /* ---------- frog parts ---------- */
+  #frog * { transform-box: view-box; }
+  #wrap { transform-origin: 160px 300px; }
+  #squash { transform-origin: 160px 300px; animation: breathe 2.8s ease-in-out infinite; }
+  #sac { transform-origin: 160px 212px; animation: ribbit 6s ease-in-out infinite 2s; transform: scale(0); }
+  #cheek-l { transform-origin: 84px 206px; transition: transform .3s; }
+  #cheek-r { transform-origin: 238px 204px; transition: transform .3s; }
+  #lid-l { transform-origin: 106px 81px; transform: scaleY(.36); transition: transform .09s; }
+  #lid-r { transform-origin: 216px 70px; transform: scaleY(.1); transition: transform .09s; }
+  #mouth-open { transform-origin: 160px 194px; transform: scale(.6, 0); transition: transform .16s cubic-bezier(.3, 1.5, .6, 1); }
+  #mouth-closed { transition: opacity .08s; }
+  #hat { transform-origin: 222px 62px; animation: hatbob 2.2s ease-in-out infinite; }
+  #sweat { opacity: 0; transition: opacity .2s; }
+  #foot-l { transform-origin: 80px 292px; }
+  #foot-r { transform-origin: 240px 292px; animation: tap 7s ease-in-out infinite 3s; }
+
+  @keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, .972); } }
+  @keyframes ribbit {
+    0%, 76%, 100% { transform: scale(0); }
+    81% { transform: scale(1.05, 1.15); }
+    85% { transform: scale(.55); }
+    89% { transform: scale(1, 1.1); }
+    94% { transform: scale(0); }
+  }
+  @keyframes hatbob { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+  @keyframes tap { 0%, 88%, 100% { transform: rotate(0); } 91% { transform: rotate(-10deg); } 94% { transform: rotate(0); } 97% { transform: rotate(-8deg); } }
+
+  /* blink */
+  .blink #lid-l, .blink #lid-r { transform: scaleY(1); }
+
+  /* queasy: wiggle & shake before the barf */
+  .queasy #wrap { animation: wiggle .55s ease-in-out infinite; }
+  .queasy #squash { animation: gulp .22s ease-in-out infinite alternate; }
+  .queasy #sac { animation: none; transform: scale(1.25, 1.45); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .queasy #cheek-l, .queasy #cheek-r { transform: scale(1.45); }
+  .queasy #lid-l { transform: scaleY(.6); }
+  .queasy #lid-r { transform: scaleY(.45); }
+  .queasy #sweat { opacity: 1; }
+  .queasy #sweat path { animation: drip .55s ease-in infinite; }
+  .queasy #hat { animation: hatbob .25s ease-in-out infinite; }
+
+  @keyframes wiggle {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    15%  { transform: translate(-6px, -2px) rotate(-7deg); }
+    30%  { transform: translate(6px, -6px) rotate(6deg); }
+    45%  { transform: translate(-5px, 0) rotate(-5deg); }
+    60%  { transform: translate(5px, -4px) rotate(8deg); }
+    75%  { transform: translate(-3px, -1px) rotate(-4deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+  @keyframes gulp { from { transform: scale(1.07, .9); } to { transform: scale(.94, 1.07); } }
+  @keyframes drip { from { transform: translateY(0); opacity: 1; } to { transform: translateY(14px); opacity: 0; } }
+
+  /* the big barf */
+  .barfing #squash { animation: barf .75s cubic-bezier(.3, 1.4, .5, 1) both; }
+  .barfing #mouth-open, .gulping #mouth-open { transform: scale(1, 1); }
+  .barfing #mouth-closed, .gulping #mouth-closed { opacity: 0; }
+  .barfing #lid-l, .barfing #lid-r { transform: scaleY(1); }
+  .barfing #sac { animation: none; transform: scale(0); }
+  @keyframes barf {
+    0%   { transform: scale(1.1, .86); }
+    30%  { transform: scale(.86, 1.2) translateY(-8px); }
+    60%  { transform: scale(.94, 1.1) translateY(-3px); }
+    100% { transform: scale(1, 1); }
+  }
+
+  /* swallowing the photo back */
+  .gulping #squash { animation: none; transform: scale(.96, 1.06); transition: transform .3s; }
+  .swallow #squash { animation: swallow .5s cubic-bezier(.3, 1.5, .5, 1); }
+  .swallow #sac { animation: none; transform: scale(1.35, 1.5); transition: transform .12s; }
+  .swallow #lid-l, .swallow #lid-r { transform: scaleY(.7); }
+  @keyframes swallow { 0% { transform: scale(1.12, .88); } 50% { transform: scale(.95, 1.06); } 100% { transform: scale(1, 1); } }
+
+  /* ---------- overlay & polaroid ---------- */
+  #overlay {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  #overlay[hidden] { display: none; }
+  #backdrop {
+    position: absolute; inset: 0;
+    background: rgba(255, 238, 246, .55);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    opacity: 0; transition: opacity .35s;
+  }
+  #overlay.show #backdrop { opacity: 1; }
+  #card {
+    position: relative;
+    display: grid;
+    padding: 14px 14px 16px;
+    background: #fffdf8;
+    border-radius: 6px;
+    box-shadow: 0 14px 40px rgba(150, 90, 130, .28), 0 2px 6px rgba(150, 90, 130, .15);
+    will-change: transform;
+  }
+  #card::before {
+    content: ""; position: absolute; top: -13px; left: 50%;
+    width: 96px; height: 28px; margin-left: -48px;
+    transform: rotate(-4deg);
+    background: repeating-linear-gradient(45deg, rgba(255, 179, 198, .85) 0 8px, rgba(255, 214, 226, .85) 8px 16px);
+    border-radius: 2px;
+  }
+  #card-img {
+    display: block;
+    max-width: min(78vw, 430px);
+    max-height: min(58vh, 540px);
+    width: auto; height: auto;
+    border-radius: 3px;
+    background: #f3eef0;
+  }
+  #caption {
+    width: 0; min-width: 100%;
+    margin: 12px 0 0;
+    font-size: clamp(21px, 5.6vw, 28px);
+    line-height: 1.2;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .4s, transform .4s;
+  }
+  #caption:lang(zh) { font-family: var(--font-zh); font-size: clamp(19px, 5vw, 25px); }
+  #card.revealed #caption { opacity: 1; transform: none; }
+  .putback {
+    position: relative; margin-top: 18px;
+    font-size: 19px; color: var(--ink-soft);
+    opacity: 0; transition: opacity .15s;
+  }
+  .putback .zh { font-family: var(--font-zh); font-size: .9em; }
+  #overlay.show.ready .putback { opacity: 1; transition: opacity .5s .3s; }
+
+  /* ---------- particles ---------- */
+  .particle {
+    position: fixed; z-index: 60; pointer-events: none;
+    font-size: 22px; line-height: 1;
+    will-change: transform, opacity;
+  }
+  .goo { width: 12px; height: 12px; border-radius: 50%; background: #b9e8b0; border: 2px solid #8cc985; }
+
+  /* ---------- corner bits ---------- */
+  .corner {
+    position: fixed; z-index: 40; bottom: max(12px, env(safe-area-inset-bottom));
+    font-size: 18px; color: var(--ink-soft);
+  }
+  #count { left: 14px; }
+  #sound {
+    right: 12px;
+    border: 0; border-radius: 999px;
+    width: 42px; height: 42px;
+    background: rgba(255, 255, 255, .7);
+    box-shadow: 0 2px 8px rgba(150, 90, 130, .18);
+    font-size: 20px; cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #snow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="snow" aria-hidden="true"></div>
+<div id="lights" aria-hidden="true"></div>
+
+<main>
+  <h1>Merry Christmas, Syrena</h1>
+  <p class="sub">心悦，圣诞快乐 ♡</p>
+
+  <button id="frog-btn" aria-label="Poke the frog">
+    <svg id="frog" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- ground shadow -->
+      <ellipse cx="160" cy="304" rx="112" ry="10" fill="rgba(140,90,130,.16)"/>
+
+      <g id="wrap">
+        <g id="squash" stroke="var(--line)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+
+          <!-- back feet -->
+          <g id="foot-l" fill="var(--frog)">
+            <ellipse cx="80" cy="288" rx="32" ry="13"/>
+            <circle cx="52" cy="293" r="7"/>
+            <circle cx="65" cy="299" r="7"/>
+            <circle cx="82" cy="301" r="7"/>
+          </g>
+          <g id="foot-r" fill="var(--frog)">
+            <ellipse cx="240" cy="288" rx="32" ry="13"/>
+            <circle cx="268" cy="293" r="7"/>
+            <circle cx="255" cy="299" r="7"/>
+            <circle cx="238" cy="301" r="7"/>
+          </g>
+
+          <!-- body -->
+          <path fill="var(--frog)" d="M 50 250 C 36 196, 74 128, 160 126 C 246 124, 286 192, 272 248 C 264 286, 214 298, 160 298 C 104 298, 58 288, 50 250 Z"/>
+          <ellipse cx="160" cy="260" rx="76" ry="33" fill="var(--belly)" stroke="none"/>
+
+          <!-- warty spots -->
+          <g fill="var(--frog-dark)" stroke="none">
+            <circle cx="68" cy="228" r="7"/>
+            <circle cx="80" cy="248" r="4"/>
+            <circle cx="254" cy="232" r="9"/>
+            <circle cx="264" cy="212" r="4"/>
+            <circle cx="142" cy="150" r="5"/>
+            <circle cx="186" cy="146" r="3.5"/>
+            <circle cx="160" cy="162" r="2.5"/>
+            <circle cx="240" cy="258" r="3"/>
+          </g>
+
+          <!-- throat sac -->
+          <ellipse id="sac" cx="160" cy="226" rx="34" ry="15" fill="#f4f9d8"/>
+
+          <!-- blush -->
+          <ellipse id="cheek-l" cx="84" cy="206" rx="15" ry="9" fill="var(--blush)" stroke="none" opacity=".75"/>
+          <ellipse id="cheek-r" cx="238" cy="204" rx="15" ry="9" fill="var(--blush)" stroke="none" opacity=".75"/>
+
+          <!-- nostrils -->
+          <circle cx="149" cy="182" r="2.6" fill="var(--line)" stroke="none"/>
+          <circle cx="170" cy="180" r="2.6" fill="var(--line)" stroke="none"/>
+
+          <!-- mouth -->
+          <g id="mouth-closed">
+            <rect x="168" y="201" width="10" height="11" rx="2.5" fill="#fff" stroke-width="2.5"/>
+            <path d="M 104 196 Q 132 210 160 200 Q 188 210 216 194" fill="none"/>
+          </g>
+          <g id="mouth-open">
+            <path d="M 106 194 Q 160 182 214 194 Q 208 254 160 256 Q 112 254 106 194 Z" fill="var(--mouth)"/>
+            <path d="M 130 241 Q 160 220 190 241 Q 178 252 160 252 Q 142 252 130 241 Z" fill="var(--tongue)" stroke="none"/>
+            <rect x="170" y="191" width="10" height="11" rx="2.5" fill="#fff" stroke-width="2.5"/>
+          </g>
+
+          <!-- little hands -->
+          <g fill="var(--frog)">
+            <ellipse cx="110" cy="268" rx="16" ry="10"/>
+            <circle cx="97" cy="275" r="5"/>
+            <circle cx="108" cy="279" r="5"/>
+            <circle cx="120" cy="277" r="5"/>
+            <ellipse cx="210" cy="268" rx="16" ry="10"/>
+            <circle cx="223" cy="275" r="5"/>
+            <circle cx="212" cy="279" r="5"/>
+            <circle cx="200" cy="277" r="5"/>
+          </g>
+
+          <!-- eyes (lopsided on purpose) -->
+          <g>
+            <circle cx="106" cy="112" r="42" fill="var(--frog)"/>
+            <circle cx="106" cy="112" r="31" fill="#fff"/>
+            <g id="pupil-l" stroke="none">
+              <circle cx="106" cy="112" r="14" fill="#3b3352"/>
+              <circle cx="101" cy="106" r="5" fill="#fff"/>
+              <circle cx="111" cy="118" r="2" fill="#fff"/>
+            </g>
+            <circle id="lid-l" cx="106" cy="112" r="31" fill="var(--frog)" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g>
+            <circle cx="216" cy="106" r="48" fill="var(--frog)"/>
+            <circle cx="216" cy="106" r="36" fill="#fff"/>
+            <g id="pupil-r" stroke="none">
+              <circle cx="216" cy="106" r="17" fill="#3b3352"/>
+              <circle cx="210" cy="99" r="6" fill="#fff"/>
+              <circle cx="222" cy="113" r="2.5" fill="#fff"/>
+            </g>
+            <circle id="lid-r" cx="216" cy="106" r="36" fill="var(--frog)" vector-effect="non-scaling-stroke"/>
+          </g>
+
+          <!-- santa hat, perched on the big eye -->
+          <g id="hat">
+            <g transform="translate(222 62) rotate(14)">
+              <path d="M -24 -4 C -20 -34, -4 -52, 18 -58 C 32 -62, 44 -54, 46 -42 C 32 -46, 22 -36, 22 -4 Z" fill="var(--hat)"/>
+              <rect x="-31" y="-9" width="62" height="17" rx="8.5" fill="#fff"/>
+              <circle cx="47" cy="-42" r="9.5" fill="#fff"/>
+            </g>
+          </g>
+
+          <!-- nervous sweat -->
+          <g id="sweat" stroke="#7fb4e0" stroke-width="2.5">
+            <path d="M 272 142 C 266 152, 266 160, 272 160 C 278 160, 278 152, 272 142 Z" fill="#cfe8ff"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </button>
+
+  <div class="hint" id="hint">poke the frog 🐸 <span class="zh">戳戳小青蛙</span></div>
+</main>
+
+<div id="overlay" hidden>
+  <div id="backdrop"></div>
+  <div id="card">
+    <img id="card-img" alt="a memory" draggable="false">
+    <p id="caption"></p>
+  </div>
+  <div class="putback">tap to feed it back ♡ <span class="zh">点一下喂回去</span></div>
+</div>
+
+<div id="count" class="corner"></div>
+<button id="sound" class="corner" aria-label="Toggle sound">🔊</button>
+
+<script src="messages.js"></script>
+<script src="pics/photos.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  const svg = $('#frog'), btn = $('#frog-btn'), hint = $('#hint');
+  const overlay = $('#overlay'), card = $('#card'), cardImg = $('#card-img'), caption = $('#caption');
+  const PHOTOS = window.PHOTOS || [];
+  const MESSAGES = window.MESSAGES || { en: ['Merry Christmas! 🎄'], zh: ['圣诞快乐！'] };
+
+  // shuffle bag: no repeats until everything has been seen
+  function bag(arr) {
+    let pool = [], last;
+    return () => {
+      if (!pool.length) {
+        pool = arr.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = (Math.random() * (i + 1)) | 0;
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        if (pool.length > 1 && pool[pool.length - 1] === last) pool.unshift(pool.pop());
+      }
+      return (last = pool.pop());
+    };
+  }
+  const nextPhoto = bag(PHOTOS);
+  const nextMsg = { en: bag(MESSAGES.en), zh: bag(MESSAGES.zh) };
+
+  // preload the next photo so the barf is instant
+  let upcoming = null;
+  function prepare() {
+    if (!PHOTOS.length) return (upcoming = { p: Promise.resolve(null) });
+    const src = nextPhoto(), img = new Image();
+    const p = new Promise((res) => { img.onload = () => res(src); img.onerror = () => res(null); });
+    img.src = src;
+    upcoming = { p };
+  }
+  prepare();
+
+  /* ---------------- sound (tiny synth, no files) ---------------- */
+  const sound = (() => {
+    let ctx = null;
+    let muted = localStorage.getItem('frog-muted') === '1';
+    const ac = () => {
+      if (muted) return null;
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    };
+    const env = (g, t, a, peak, d) => {
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + a);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+    };
+    const sweep = (c, type, f0, f1, t, dur, peak, filter) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f0, t);
+      o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      env(g, t, 0.015, peak, dur);
+      let node = o;
+      if (filter) {
+        const f = c.createBiquadFilter();
+        f.type = 'lowpass'; f.frequency.value = filter;
+        o.connect(f); node = f;
+      }
+      node.connect(g).connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+      return o;
+    };
+    return {
+      get muted() { return muted; },
+      toggle() { muted = !muted; localStorage.setItem('frog-muted', muted ? '1' : '0'); if (!muted) ac(); return muted; },
+      rumble(dur = 1.3) {
+        const c = ac(); if (!c) return;
+        const t = c.currentTime;
+        const o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(95, t);
+        o.frequency.linearRampToValueAtTime(170, t + dur);
+        lfo.frequency.value = 13; lg.gain.value = 40;
+        lfo.connect(lg).connect(o.frequency);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.13, t + 0.1);
+        g.gain.setValueAtTime(0.13, t + dur - 0.1);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g).connect(c.destination);
+        o.start(t); lfo.start(t); o.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05);
+      },
+      bleh() {
+        const c = ac(); if (!c) return;
+        const t = c.currentTime;
+        const o = sweep(c, 'sawtooth', 420, 130, t, 0.38, 0.16, 1100);
+        const v = c.createOscillator(), vg = c.createGain();
+        v.frequency.value = 28; vg.gain.value = 30;
+        v.connect(vg).connect(o.frequency); v.start(t); v.stop(t + 0.45);
+        sweep(c, 'sine', 500, 1500, t + 0.08, 0.14, 0.14);
+      },
+      gulp() {
+        const c = ac(); if (!c) return;
+        const t = c.currentTime;
+        sweep(c, 'sine', 340, 110, t, 0.16, 0.22);
+        sweep(c, 'sine', 260, 90, t + 0.14, 0.14, 0.14);
+      },
+      boop() {
+        const c = ac(); if (!c) return;
+        sweep(c, 'sine', 700, 1100, c.currentTime, 0.08, 0.08);
+      },
+    };
+  })();
+  const soundBtn = $('#sound');
+  const paintSound = () => (soundBtn.textContent = sound.muted ? '🔇' : '🔊');
+  paintSound();
+  soundBtn.addEventListener('click', () => { sound.toggle(); paintSound(); });
+
+  /* ---------------- eyes: follow the pointer, wander, blink ---------------- */
+  const eyes = [
+    { el: $('#pupil-l'), cx: 106, cy: 112, max: 10, base: [3, 4], cur: [3, 4] },
+    { el: $('#pupil-r'), cx: 216, cy: 106, max: 12, base: [-3, 5], cur: [-3, 5] },
+  ];
+  let look = null, wander = [0, 0], lastLook = 0;
+  addEventListener('pointermove', (e) => { look = { x: e.clientX, y: e.clientY }; lastLook = performance.now(); });
+  addEventListener('pointerdown', (e) => { look = { x: e.clientX, y: e.clientY }; lastLook = performance.now(); });
+  setInterval(() => {
+    wander = Math.random() < 0.3 ? [0, 0] : [rand(-1, 1), rand(-0.6, 1)];
+  }, 2200);
+
+  function tick(now) {
+    const r = svg.getBoundingClientRect(), s = r.width / 320;
+    const tracking = look && now - lastLook < 3500;
+    const queasy = svg.classList.contains('queasy');
+    for (const eye of eyes) {
+      let tx = eye.base[0], ty = eye.base[1];
+      if (tracking) {
+        const dx = look.x - (r.left + eye.cx * s), dy = look.y - (r.top + eye.cy * s);
+        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220);
+        tx += (dx / d) * eye.max * k;
+        ty += (dy / d) * eye.max * k;
+      } else {
+        tx += wander[0] * eye.max;
+        ty += wander[1] * eye.max;
+      }
+      if (queasy) { tx += rand(-4, 4); ty += rand(-4, 4); }
+      const ease = queasy ? 0.6 : 0.15;
+      eye.cur[0] += (tx - eye.cur[0]) * ease;
+      eye.cur[1] += (ty - eye.cur[1]) * ease;
+      eye.el.setAttribute('transform', `translate(${eye.cur[0].toFixed(2)} ${eye.cur[1].toFixed(2)})`);
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  (function blinkLoop() {
+    setTimeout(async () => {
+      svg.classList.add('blink');
+      await wait(130);
+      svg.classList.remove('blink');
+      if (Math.random() < 0.25) { // double blink
+        await wait(140);
+        svg.classList.add('blink'); await wait(120); svg.classList.remove('blink');
+      }
+      blinkLoop();
+    }, rand(1800, 5200));
+  })();
+
+  /* ---------------- fairy lights & snow ---------------- */
+  function buildLights() {
+    const box = $('#lights'), w = innerWidth;
+    const n = Math.max(6, Math.round(w / 64));
+    const colors = ['#ffb3c6', '#ffd59e', '#b8e6c1', '#b5d8ff', '#d9c2ff'];
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const x = (i / n) * w;
+      pts.push([x, 12 + Math.sin((i / n) * Math.PI * 4) * 6 + (i % 2 ? 14 : 4)]);
+    }
+    let d = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      d += ` Q ${(x0 + x1) / 2} ${Math.max(y0, y1) + 14} ${x1} ${y1}`;
+    }
+    let html = `<svg><path d="${d}" fill="none" stroke="#c9b8c4" stroke-width="2"/></svg>`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      const bx = (x0 + x1) / 2, by = (y0 + y1) / 4 + (Math.max(y0, y1) + 14) / 2;
+      html += `<span class="bulb" style="left:${bx}px;top:${by + 4}px;--c:${colors[i % colors.length]};--d:${(-i * 0.37).toFixed(2)}s;--r:${rand(-12, 12).toFixed(0)}deg"></span>`;
+    }
+    box.innerHTML = html;
+  }
+  buildLights();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(buildLights, 150); });
+
+  (function buildSnow() {
+    const box = $('#snow');
+    const colors = ['#ffffff', '#ffffff', '#ffd6e7', '#d6ecff', '#e9dcff'];
+    const n = innerWidth < 600 ? 28 : 46;
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      const c = colors[i % colors.length], t = rand(9, 18).toFixed(1), d = (-rand(0, 18)).toFixed(1);
+      const x = rand(-40, 40).toFixed(0), left = rand(0, 100).toFixed(1);
+      if (i % 6 === 0) {
+        html += `<span class="flake star" style="left:${left}%;font-size:${rand(12, 20).toFixed(0)}px;--c:${c};--t:${t}s;--d:${d}s;--x:${x}px">❄</span>`;
+      } else {
+        const sz = rand(4, 10).toFixed(1);
+        html += `<span class="flake" style="left:${left}%;width:${sz}px;height:${sz}px;--c:${c};--t:${t}s;--d:${d}s;--x:${x}px"></span>`;
+      }
+    }
+    box.innerHTML = html;
+  })();
+
+  /* ---------------- the barf ---------------- */
+  let state = 'idle', shown = 0, cardRot = 0;
+  const countEl = $('#count');
+
+  function mouthPoint() {
+    const r = svg.getBoundingClientRect(), s = r.width / 320;
+    return { x: r.left + 160 * s, y: r.top + 214 * s };
+  }
+
+  function burst(x, y) {
+    const things = ['💚', '💗', '✨', '💖', '🌸', '⭐', '❄️', 'goo', 'goo', 'goo', 'goo'];
+    for (let i = 0; i < 18; i++) {
+      const t = things[(Math.random() * things.length) | 0];
+      const el = document.createElement('span');
+      el.className = 'particle' + (t === 'goo' ? ' goo' : '');
+      if (t !== 'goo') { el.textContent = t; el.style.fontSize = rand(16, 28) + 'px'; }
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      document.body.appendChild(el);
+      const a = rand(-165, -15) * Math.PI / 180, dist = rand(90, 240);
+      const dx = Math.cos(a) * dist, dy = Math.sin(a) * dist, spin = rand(-200, 200);
+      el.animate([
+        { transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(calc(-50% + ${dx * 1.3}px), calc(-50% + ${dy + 160}px)) scale(.7) rotate(${spin}deg)`, opacity: 0 },
+      ], { duration: rand(1000, 1600), easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => el.remove();
+    }
+  }
+
+  function pickMessage() {
+    const lang = Math.random() < 0.5 ? 'en' : 'zh';
+    return { lang, text: nextMsg[lang]() };
+  }
+
+  async function poke() {
+    if (state !== 'idle') return;
+    state = 'busy';
+    const job = upcoming;
+
+    svg.classList.add('queasy');
+    sound.rumble(1.3);
+    await Promise.all([wait(1300), job.p]); // keeps wiggling if the photo is slow
+    const src = await job.p;
+    svg.classList.remove('queasy');
+
+    svg.classList.add('barfing');
+    sound.bleh();
+    await wait(140);
+    const m = mouthPoint();
+    burst(m.x, m.y);
+    prepare();
+
+    if (src) await launch(src, m);
+    else { await wait(600); svg.classList.remove('barfing'); state = 'idle'; return; }
+
+    await wait(200);
+    svg.classList.remove('barfing');
+    shown++;
+    countEl.textContent = `${Math.min(shown, PHOTOS.length)} / ${PHOTOS.length} 🖼️`;
+    hint.innerHTML = 'again! 🐸 <span class="zh">再来一次！</span>';
+    state = 'showing';
+  }
+
+  async function launch(src, m) {
+    const msg = pickMessage();
+    cardImg.src = src;
+    caption.textContent = msg.text;
+    caption.lang = msg.lang === 'zh' ? 'zh-CN' : 'en';
+    card.classList.remove('revealed');
+    overlay.classList.remove('ready');
+    card.getAnimations().forEach((a) => a.cancel());
+    card.style.transform = '';
+    card.style.visibility = 'hidden';
+    overlay.hidden = false;
+    try { await cardImg.decode(); } catch (e) {}
+
+    const c = card.getBoundingClientRect();
+    const dx = m.x - (c.left + c.width / 2), dy = m.y - (c.top + c.height / 2);
+    cardRot = rand(-5, 5);
+    card.style.visibility = '';
+    requestAnimationFrame(() => overlay.classList.add('show'));
+
+    const anim = card.animate([
+      { transform: `translate(${dx}px, ${dy}px) rotate(0deg) scale(.04)`, opacity: 0 },
+      { opacity: 1, offset: 0.06 },
+      { transform: `translate(${dx * 0.4}px, ${dy * 0.4 - 150}px) rotate(${200 + cardRot}deg) scale(.5)`, offset: 0.45 },
+      { transform: `translate(0px, 0px) rotate(${360 + cardRot}deg) scale(1.07)`, offset: 0.8 },
+      { transform: `translate(0px, 0px) rotate(${360 + cardRot}deg) scale(1)`, opacity: 1 },
+    ], { duration: 1050, easing: 'cubic-bezier(.25,.75,.35,1)' });
+
+    setTimeout(() => card.classList.add('revealed'), 750);
+    await anim.finished;
+    card.style.transform = `rotate(${cardRot}deg)`;
+    overlay.classList.add('ready');
+    sound.boop();
+  }
+
+  async function dismiss() {
+    if (state !== 'showing') return;
+    state = 'busy';
+    const m = mouthPoint();
+    const c = card.getBoundingClientRect();
+    const dx = m.x - (c.left + c.width / 2), dy = m.y - (c.top + c.height / 2);
+    overlay.classList.remove('show', 'ready');
+    card.classList.remove('revealed');
+    svg.classList.add('gulping');
+
+    const anim = card.animate([
+      { transform: `translate(0px, 0px) rotate(${cardRot}deg) scale(1)` },
+      { transform: `translate(${dx * 0.3}px, ${dy * 0.3 - 60}px) rotate(${cardRot - 90}deg) scale(.6)`, offset: 0.4 },
+      { transform: `translate(${dx}px, ${dy}px) rotate(${cardRot - 240}deg) scale(.03)`, opacity: 0.4 },
+    ], { duration: 650, easing: 'cubic-bezier(.55,0,.8,.4)', fill: 'forwards' });
+    await anim.finished;
+
+    overlay.hidden = true;
+    anim.cancel();
+    svg.classList.remove('gulping');
+    svg.classList.add('swallow');
+    sound.gulp();
+    await wait(520);
+    svg.classList.remove('swallow');
+    state = 'idle';
+  }
+
+  btn.addEventListener('click', poke);
+  overlay.addEventListener('click', dismiss);
+  addEventListener('keydown', (e) => {
+    if (state === 'showing' && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); dismiss(); }
+  });
+})();
+</script>
+</body>
+</html>
