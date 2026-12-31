@@ -104,10 +104,15 @@
     text-shadow: 2px 2px 0 #fff;
   }
 
-  #frog-btn {
+  .stage {
+    position: relative;
     margin: clamp(8px, 3vh, 28px) 0 0;
+    width: min(70vw, 360px, 44vh);
+  }
+  #frog-btn {
+    display: block;
     padding: 0; border: 0; background: none; cursor: pointer;
-    width: min(82vw, 380px, 50vh);
+    width: 100%;
     transition: transform .2s cubic-bezier(.3, 1.6, .5, 1);
     outline: none;
   }
@@ -123,6 +128,44 @@
     animation: bob 1.6s ease-in-out infinite;
   }
   .hint .zh { font-family: var(--font-zh); font-size: .9em; }
+  .hint-gift { display: block; font-size: .8em; margin-top: 2px; color: #e58aa6; }
+
+  /* ---------- gift box ---------- */
+  #gift-btn {
+    position: absolute; z-index: 2;
+    left: -20%; bottom: 1%; width: 33%;
+    padding: 0; border: 0; background: none; cursor: pointer;
+    transition: transform .2s cubic-bezier(.3, 1.6, .5, 1);
+    outline: none;
+  }
+  #gift-btn:hover { transform: scale(1.08) rotate(-4deg); }
+  #gift-btn:active { transform: scale(.92); }
+  #gift-btn:focus-visible { outline: 3px dashed #ffb3c6; outline-offset: 4px; border-radius: 16px; }
+  #gift-btn.gone { visibility: hidden; }
+  #gift { display: block; width: 100%; height: auto; overflow: visible; }
+  #gift * { transform-box: view-box; }
+  #gift-body { transform-origin: 60px 130px; animation: giftjiggle 4.5s ease-in-out infinite 1s; }
+  #gift-lid { transform-origin: 60px 62px; animation: lidpeek 4.5s ease-in-out infinite 1s; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+  #gift-tag { transform-origin: 100px 58px; animation: hatbob 2.4s ease-in-out infinite; }
+  .sparkle { transform-box: fill-box !important; transform-origin: center; animation: sparkle 1.8s ease-in-out infinite; }
+  .sparkle.s2 { animation-delay: -.9s; }
+  .opening #gift-body { animation: none; }
+  .opening #gift-lid { animation: none; transform: translate(12px, -34px) rotate(24deg); }
+  @keyframes giftjiggle {
+    0%, 70%, 100% { transform: none; }
+    74% { transform: rotate(-6deg); }
+    78% { transform: translateY(-7px) rotate(5deg); }
+    82% { transform: rotate(-4deg); }
+    86% { transform: rotate(2deg); }
+    90% { transform: none; }
+  }
+  @keyframes lidpeek {
+    0%, 72%, 100% { transform: none; }
+    77% { transform: translateY(-8px) rotate(-6deg); }
+    83% { transform: translateY(-3px) rotate(4deg); }
+    89% { transform: none; }
+  }
+  @keyframes sparkle { 0%, 100% { transform: scale(.4); opacity: .3; } 50% { transform: scale(1); opacity: 1; } }
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
   /* ---------- frog parts ---------- */
@@ -136,7 +179,8 @@
   #lid-r { transform-origin: 216px 70px; transform: scaleY(.1); transition: transform .09s; }
   #mouth-open { transform-origin: 160px 194px; transform: scale(.6, 0); transition: transform .16s cubic-bezier(.3, 1.5, .6, 1); }
   #mouth-closed { transition: opacity .08s; }
-  #hat { transform-origin: 222px 62px; animation: hatbob 2.2s ease-in-out infinite; }
+  #hat { transform-origin: 165px 70px; animation: hatwobble 3s ease-in-out infinite; }
+  #pom { transform-origin: 284px 42px; animation: pomswing 1.8s ease-in-out infinite; }
   #sweat { opacity: 0; transition: opacity .2s; }
   #foot-l { transform-origin: 80px 292px; }
   #foot-r { transform-origin: 240px 292px; animation: tap 7s ease-in-out infinite 3s; }
@@ -150,6 +194,8 @@
     94% { transform: scale(0); }
   }
   @keyframes hatbob { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+  @keyframes hatwobble { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2deg); } }
+  @keyframes pomswing { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(14deg); } }
   @keyframes tap { 0%, 88%, 100% { transform: rotate(0); } 91% { transform: rotate(-10deg); } 94% { transform: rotate(0); } 97% { transform: rotate(-8deg); } }
 
   /* blink */
@@ -164,7 +210,10 @@
   .queasy #lid-r { transform: scaleY(.45); }
   .queasy #sweat { opacity: 1; }
   .queasy #sweat path { animation: drip .55s ease-in infinite; }
-  .queasy #hat { animation: hatbob .25s ease-in-out infinite; }
+  .queasy #hat { animation: hatwobble .25s ease-in-out infinite; }
+  .queasy #pom { animation: pomswing .3s ease-in-out infinite; }
+  .queasy.super #wrap { animation: wiggle .38s ease-in-out infinite; }
+  .queasy.super #squash { animation: gulp .15s ease-in-out infinite alternate; }
 
   @keyframes wiggle {
     0%   { transform: translate(0, 0) rotate(0deg); }
@@ -204,7 +253,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 20px;
   }
-  #overlay[hidden] { display: none; }
+  #overlay[hidden], #card[hidden], #gift-card[hidden] { display: none; }
   #backdrop {
     position: absolute; inset: 0;
     background: rgba(255, 238, 246, .55);
@@ -256,6 +305,68 @@
   .putback .zh { font-family: var(--font-zh); font-size: .9em; }
   #overlay.show.ready .putback { opacity: 1; transition: opacity .5s .3s; }
 
+  /* ---------- gift card ---------- */
+  #gift-card {
+    position: relative;
+    width: min(86vw, 390px);
+    padding: 16px 16px 18px;
+    background: #fffdf8;
+    border-radius: 18px;
+    box-shadow: 0 14px 40px rgba(150, 90, 130, .28), 0 2px 6px rgba(150, 90, 130, .15);
+    text-align: center;
+    will-change: transform;
+  }
+  #gift-card::before {
+    content: ""; position: absolute; top: -13px; left: 50%;
+    width: 96px; height: 28px; margin-left: -48px;
+    transform: rotate(3deg);
+    background: repeating-linear-gradient(45deg, rgba(191, 233, 207, .9) 0 8px, rgba(226, 246, 233, .9) 8px 16px);
+    border-radius: 2px;
+  }
+  .gc-face {
+    position: relative; overflow: hidden;
+    aspect-ratio: 1.586;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255, 255, 255, .55) 0 3px, transparent 4px),
+      radial-gradient(circle at 82% 72%, rgba(255, 255, 255, .5) 0 4px, transparent 5px),
+      radial-gradient(circle at 68% 14%, rgba(255, 255, 255, .45) 0 2px, transparent 3px),
+      radial-gradient(circle at 26% 82%, rgba(255, 255, 255, .45) 0 2.5px, transparent 3.5px),
+      linear-gradient(135deg, #ffb3c9 0%, #d9c2ff 55%, #a8e0c4 100%);
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .5);
+    text-shadow: 0 2px 0 rgba(150, 80, 120, .25);
+  }
+  .gc-chip {
+    position: absolute; top: 14px; left: 16px;
+    width: 34px; height: 26px; border-radius: 6px;
+    background: linear-gradient(135deg, #fff1c9, #ffd98f);
+    box-shadow: inset 0 0 0 2px rgba(200, 150, 60, .25);
+  }
+  .gc-brand { position: absolute; top: 14px; right: 16px; font-weight: 700; font-size: 20px; letter-spacing: 1px; }
+  .gc-big { font-size: clamp(40px, 12vw, 54px); line-height: 1; margin-top: 10px; }
+  .gc-title { font-weight: 700; font-size: clamp(24px, 6.6vw, 32px); line-height: 1.05; margin-top: 4px; }
+  .gc-zh { font-family: var(--font-zh); font-size: clamp(16px, 4.4vw, 20px); margin-top: 4px; }
+  .gc-note { margin: 12px 4px 0; font-size: clamp(19px, 5vw, 23px); line-height: 1.2; color: var(--ink); }
+  .gc-note .zh { display: block; font-family: var(--font-zh); font-size: .88em; margin-top: 2px; }
+  .gc-btn {
+    display: inline-block; margin-top: 14px;
+    padding: 10px 26px 12px;
+    border-radius: 999px;
+    background: #ff8fab;
+    color: #fff; text-decoration: none;
+    font-family: var(--font); font-weight: 700; font-size: 25px;
+    box-shadow: 0 5px 0 #e9718f, 0 10px 20px rgba(255, 143, 171, .4);
+    opacity: 0; transform: scale(.8);
+    transition: opacity .35s, transform .35s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .gc-btn .zh { font-family: var(--font-zh); font-weight: 400; font-size: .82em; }
+  .gc-btn:active { box-shadow: 0 2px 0 #e9718f; translate: 0 3px; }
+  #gift-card.revealed .gc-btn { opacity: 1; transform: none; animation: pulse 1.6s ease-in-out infinite .4s; }
+  @keyframes pulse { 0%, 100% { scale: 1; } 50% { scale: 1.06; } }
+
   /* ---------- particles ---------- */
   .particle {
     position: fixed; z-index: 60; pointer-events: none;
@@ -293,8 +404,9 @@
   <h1>Merry Christmas, Syrena</h1>
   <p class="sub">心悦，圣诞快乐 ♡</p>
 
+  <div class="stage">
   <button id="frog-btn" aria-label="Poke the frog">
-    <svg id="frog" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg id="frog" viewBox="0 -40 320 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <!-- ground shadow -->
       <ellipse cx="160" cy="304" rx="112" ry="10" fill="rgba(140,90,130,.16)"/>
 
@@ -387,12 +499,44 @@
             <circle id="lid-r" cx="216" cy="106" r="36" fill="var(--frog)" vector-effect="non-scaling-stroke"/>
           </g>
 
-          <!-- santa hat, perched on the big eye -->
+          <!-- santa hat, pulled down over the eyes -->
           <g id="hat">
-            <g transform="translate(222 62) rotate(14)">
-              <path d="M -24 -4 C -20 -34, -4 -52, 18 -58 C 32 -62, 44 -54, 46 -42 C 32 -46, 22 -36, 22 -4 Z" fill="var(--hat)"/>
-              <rect x="-31" y="-9" width="62" height="17" rx="8.5" fill="#fff"/>
-              <circle cx="47" cy="-42" r="9.5" fill="#fff"/>
+            <path fill="var(--hat)" d="M 80 66 C 84 14, 130 -16, 178 -18 C 230 -20, 270 8, 288 42 C 276 34, 262 34, 256 44 C 254 48, 252 52, 250 56 Z"/>
+            <path d="M 104 42 C 112 18, 134 2, 160 -6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="7"/>
+            <path d="M 228 -4 C 248 10, 258 24, 260 38" fill="none" stroke="#e9788c" stroke-width="3"/>
+            <!-- fluffy brim: outline layer, then fill layer on top -->
+            <g fill="var(--line)" stroke="var(--line)" stroke-width="8">
+              <circle cx="72" cy="74" r="15"/>
+              <circle cx="95" cy="72" r="16"/>
+              <circle cx="118" cy="70" r="15"/>
+              <circle cx="141" cy="68.1" r="16"/>
+              <circle cx="164" cy="66.1" r="15"/>
+              <circle cx="187" cy="64.1" r="16"/>
+              <circle cx="210" cy="62.1" r="15"/>
+              <circle cx="233" cy="60.2" r="16"/>
+              <circle cx="256" cy="58.2" r="15"/>
+            </g>
+            <g fill="#fff" stroke="none">
+              <circle cx="72" cy="74" r="15"/>
+              <circle cx="95" cy="72" r="16"/>
+              <circle cx="118" cy="70" r="15"/>
+              <circle cx="141" cy="68.1" r="16"/>
+              <circle cx="164" cy="66.1" r="15"/>
+              <circle cx="187" cy="64.1" r="16"/>
+              <circle cx="210" cy="62.1" r="15"/>
+              <circle cx="233" cy="60.2" r="16"/>
+              <circle cx="256" cy="58.2" r="15"/>
+            </g>
+            <!-- holly -->
+            <g transform="translate(100 60)" stroke-width="2.5">
+              <ellipse cx="-9" cy="-4" rx="11" ry="5" fill="#8fd4a2" transform="rotate(-28 -9 -4)"/>
+              <ellipse cx="9" cy="-5" rx="11" ry="5" fill="#8fd4a2" transform="rotate(24 9 -5)"/>
+              <circle cx="0" cy="-2" r="4.5" fill="#ff7393"/>
+              <circle cx="-5" cy="3" r="4" fill="#ff7393"/>
+              <circle cx="5" cy="3" r="4" fill="#ff7393"/>
+            </g>
+            <g id="pom">
+              <circle cx="291" cy="52" r="14" fill="#fff"/>
             </g>
           </g>
 
@@ -405,7 +549,39 @@
     </svg>
   </button>
 
-  <div class="hint" id="hint">poke the frog 🐸 <span class="zh">戳戳小青蛙</span></div>
+  <button id="gift-btn" aria-label="Open your present">
+    <svg id="gift" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="60" cy="132" rx="48" ry="6" fill="rgba(140,90,130,.16)"/>
+      <path class="sparkle" d="M 6 20 Q 8 28 16 30 Q 8 32 6 40 Q 4 32 -4 30 Q 4 28 6 20 Z" fill="#ffd59e"/>
+      <path class="sparkle s2" d="M 116 6 Q 117.5 12 124 13.5 Q 117.5 15 116 21 Q 114.5 15 108 13.5 Q 114.5 12 116 6 Z" fill="#ffb3c6"/>
+      <g id="gift-body" stroke="var(--line)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="14" y="66" width="92" height="62" rx="8" fill="#ffc6d6"/>
+        <g fill="#fff" stroke="none" opacity=".8">
+          <circle cx="30" cy="84" r="4"/><circle cx="42" cy="108" r="3"/><circle cx="25" cy="115" r="3.5"/>
+          <circle cx="86" cy="80" r="3.5"/><circle cx="94" cy="104" r="4"/><circle cx="79" cy="118" r="3"/>
+        </g>
+        <rect x="52" y="66" width="16" height="62" fill="#bfe9cf"/>
+        <g id="gift-lid">
+          <rect x="8" y="48" width="104" height="22" rx="7" fill="#ffb1c8"/>
+          <rect x="52" y="48" width="16" height="22" fill="#bfe9cf"/>
+          <path d="M 60 48 C 42 20, 18 32, 31 45 C 39 52, 52 50, 60 48 Z" fill="#bfe9cf"/>
+          <path d="M 60 48 C 78 20, 102 32, 89 45 C 81 52, 68 50, 60 48 Z" fill="#bfe9cf"/>
+          <circle cx="60" cy="47" r="7" fill="#a6dfbd"/>
+        </g>
+        <g id="gift-tag">
+          <path d="M 100 58 L 106 84" fill="none" stroke-width="2"/>
+          <g transform="translate(108 96) rotate(10)">
+            <rect x="-14" y="-12" width="30" height="24" rx="5" fill="#fffdf6" stroke-width="2.5"/>
+            <text x="1" y="7" font-size="18" text-anchor="middle" fill="#ff8fab" stroke="none">♡</text>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </button>
+  </div>
+
+  <div class="hint"><span id="hint">poke the frog 🐸 <span class="zh">戳戳小青蛙</span></span>
+    <span class="hint-gift">…or open your present 🎁 <span class="zh">拆礼物</span></span></div>
 </main>
 
 <div id="overlay" hidden>
@@ -413,6 +589,18 @@
   <div id="card">
     <img id="card-img" alt="a memory" draggable="false">
     <p id="caption"></p>
+  </div>
+  <div id="gift-card" hidden>
+    <div class="gc-face">
+      <span class="gc-chip"></span>
+      <span class="gc-brand">Nordstrom</span>
+      <div class="gc-big">🎁</div>
+      <div class="gc-title">Merry Christmas, Syrena!</div>
+      <div class="gc-zh">心悦，圣诞快乐 ♡</div>
+    </div>
+    <p class="gc-note">The frog was keeping your present safe 🐸💗
+      <span class="zh">青蛙帮我藏好了你的礼物～</span></p>
+    <a id="gift-link" class="gc-btn" target="_blank" rel="noopener">Open my gift ✨ <span class="zh">打开</span></a>
   </div>
   <div class="putback">tap to feed it back ♡ <span class="zh">点一下喂回去</span></div>
 </div>
@@ -429,6 +617,9 @@
   const rand = (a, b) => a + Math.random() * (b - a);
 
   const svg = $('#frog'), btn = $('#frog-btn'), hint = $('#hint');
+  const VY = 40; // the frog's viewBox starts at y = -40 (room for the hat)
+  const giftBtn = $('#gift-btn'), giftSvg = $('#gift'), giftCard = $('#gift-card'), giftLink = $('#gift-link');
+  const GIFT = 'aHR0cHM6Ly9lR2Z0LmluL1MwZGwxYUV0aWJkRFRjTQ==';
   const overlay = $('#overlay'), card = $('#card'), cardImg = $('#card-img'), caption = $('#caption');
   const PHOTOS = window.PHOTOS || [];
   const MESSAGES = window.MESSAGES || { en: ['Merry Christmas! 🎄'], zh: ['圣诞快乐！'] };
@@ -535,6 +726,11 @@
         const c = ac(); if (!c) return;
         sweep(c, 'sine', 700, 1100, c.currentTime, 0.08, 0.08);
       },
+      jingle() {
+        const c = ac(); if (!c) return;
+        const t = c.currentTime;
+        [1047, 1319, 1568, 2093, 1568, 2093].forEach((f, i) => sweep(c, 'triangle', f, f * 1.01, t + i * 0.09, 0.22, 0.09));
+      },
     };
   })();
   const soundBtn = $('#sound');
@@ -561,7 +757,7 @@
     for (const eye of eyes) {
       let tx = eye.base[0], ty = eye.base[1];
       if (tracking) {
-        const dx = look.x - (r.left + eye.cx * s), dy = look.y - (r.top + eye.cy * s);
+        const dx = look.x - (r.left + eye.cx * s), dy = look.y - (r.top + (eye.cy + VY) * s);
         const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220);
         tx += (dx / d) * eye.max * k;
         ty += (dy / d) * eye.max * k;
@@ -637,17 +833,18 @@
   })();
 
   /* ---------------- the barf ---------------- */
-  let state = 'idle', shown = 0, cardRot = 0;
+  let state = 'idle', shown = 0, cardRot = 0, active = card;
   const countEl = $('#count');
 
   function mouthPoint() {
     const r = svg.getBoundingClientRect(), s = r.width / 320;
-    return { x: r.left + 160 * s, y: r.top + 214 * s };
+    return { x: r.left + 160 * s, y: r.top + (214 + VY) * s };
   }
 
-  function burst(x, y) {
-    const things = ['💚', '💗', '✨', '💖', '🌸', '⭐', '❄️', 'goo', 'goo', 'goo', 'goo'];
-    for (let i = 0; i < 18; i++) {
+  const BARF_BITS = ['💚', '💗', '✨', '💖', '🌸', '⭐', '❄️', 'goo', 'goo', 'goo', 'goo'];
+  const GIFT_BITS = ['🎁', '💝', '🎀', '✨', '💗', '⭐', '❄️', '💖', 'goo', 'goo'];
+  function burst(x, y, n = 18, things = BARF_BITS) {
+    for (let i = 0; i < n; i++) {
       const t = things[(Math.random() * things.length) | 0];
       const el = document.createElement('span');
       el.className = 'particle' + (t === 'goo' ? ' goo' : '');
@@ -704,21 +901,30 @@
     cardImg.src = src;
     caption.textContent = msg.text;
     caption.lang = msg.lang === 'zh' ? 'zh-CN' : 'en';
-    card.classList.remove('revealed');
-    overlay.classList.remove('ready');
-    card.getAnimations().forEach((a) => a.cancel());
-    card.style.transform = '';
-    card.style.visibility = 'hidden';
-    overlay.hidden = false;
-    try { await cardImg.decode(); } catch (e) {}
+    await present(card, m);
+    sound.boop();
+  }
 
-    const c = card.getBoundingClientRect();
+  // fly an overlay card (photo or gift) out of the frog's mouth
+  async function present(el, m) {
+    active = el;
+    card.hidden = el !== card;
+    giftCard.hidden = el !== giftCard;
+    el.classList.remove('revealed');
+    overlay.classList.remove('ready');
+    el.getAnimations().forEach((a) => a.cancel());
+    el.style.transform = '';
+    el.style.visibility = 'hidden';
+    overlay.hidden = false;
+    if (el === card) { try { await cardImg.decode(); } catch (e) {} }
+
+    const c = el.getBoundingClientRect();
     const dx = m.x - (c.left + c.width / 2), dy = m.y - (c.top + c.height / 2);
-    cardRot = rand(-5, 5);
-    card.style.visibility = '';
+    cardRot = el === card ? rand(-5, 5) : rand(-2.5, 2.5);
+    el.style.visibility = '';
     requestAnimationFrame(() => overlay.classList.add('show'));
 
-    const anim = card.animate([
+    const anim = el.animate([
       { transform: `translate(${dx}px, ${dy}px) rotate(0deg) scale(.04)`, opacity: 0 },
       { opacity: 1, offset: 0.06 },
       { transform: `translate(${dx * 0.4}px, ${dy * 0.4 - 150}px) rotate(${200 + cardRot}deg) scale(.5)`, offset: 0.45 },
@@ -726,24 +932,82 @@
       { transform: `translate(0px, 0px) rotate(${360 + cardRot}deg) scale(1)`, opacity: 1 },
     ], { duration: 1050, easing: 'cubic-bezier(.25,.75,.35,1)' });
 
-    setTimeout(() => card.classList.add('revealed'), 750);
+    setTimeout(() => el.classList.add('revealed'), 750);
     await anim.finished;
-    card.style.transform = `rotate(${cardRot}deg)`;
+    el.style.transform = `rotate(${cardRot}deg)`;
     overlay.classList.add('ready');
+  }
+
+  /* ---------------- the present ---------------- */
+  async function openGift() {
+    if (state !== 'idle') return;
+    state = 'busy';
+
+    // lid pops, then the box hops into the frog's mouth
+    giftSvg.classList.add('opening');
+    sound.boop();
+    await wait(380);
+    svg.classList.add('gulping');
+    await wait(120);
+    const g = giftBtn.getBoundingClientRect(), m = mouthPoint();
+    const dx = m.x - (g.left + g.width / 2), dy = m.y - (g.top + g.height / 2);
+    const fly = giftBtn.animate([
+      { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 110}px) rotate(200deg) scale(.8)`, offset: 0.5 },
+      { transform: `translate(${dx}px, ${dy}px) rotate(400deg) scale(.15)`, opacity: 0.6 },
+    ], { duration: 700, easing: 'cubic-bezier(.45,0,.6,1)', fill: 'forwards' });
+    await fly.finished;
+    giftBtn.classList.add('gone');
+    fly.cancel();
+    giftSvg.classList.remove('opening');
+    svg.classList.remove('gulping');
+    svg.classList.add('swallow');
+    sound.gulp();
+    await wait(450);
+    svg.classList.remove('swallow');
+
+    // extra-dramatic wiggle for the big one
+    svg.classList.add('queasy', 'super');
+    sound.rumble(1.8);
+    await wait(1800);
+    svg.classList.remove('queasy', 'super');
+
+    svg.classList.add('barfing');
+    sound.bleh();
+    await wait(140);
+    const m2 = mouthPoint();
+    burst(m2.x, m2.y, 34, GIFT_BITS);
+    setTimeout(() => burst(m2.x, m2.y, 20, GIFT_BITS), 250);
+    giftLink.href = atob(GIFT);
+    await present(giftCard, m2);
+    sound.jingle();
+    await wait(200);
+    svg.classList.remove('barfing');
+    state = 'showing';
+  }
+
+  function giftBack() {
+    giftBtn.classList.remove('gone');
+    giftBtn.animate([
+      { transform: 'translateY(30px) scale(0)' },
+      { transform: 'translateY(-10px) scale(1.15)', offset: 0.6 },
+      { transform: 'translateY(0px) scale(1)' },
+    ], { duration: 550, easing: 'cubic-bezier(.3,1.4,.5,1)' });
     sound.boop();
   }
 
   async function dismiss() {
     if (state !== 'showing') return;
     state = 'busy';
+    const el = active;
     const m = mouthPoint();
-    const c = card.getBoundingClientRect();
+    const c = el.getBoundingClientRect();
     const dx = m.x - (c.left + c.width / 2), dy = m.y - (c.top + c.height / 2);
     overlay.classList.remove('show', 'ready');
-    card.classList.remove('revealed');
+    el.classList.remove('revealed');
     svg.classList.add('gulping');
 
-    const anim = card.animate([
+    const anim = el.animate([
       { transform: `translate(0px, 0px) rotate(${cardRot}deg) scale(1)` },
       { transform: `translate(${dx * 0.3}px, ${dy * 0.3 - 60}px) rotate(${cardRot - 90}deg) scale(.6)`, offset: 0.4 },
       { transform: `translate(${dx}px, ${dy}px) rotate(${cardRot - 240}deg) scale(.03)`, opacity: 0.4 },
@@ -757,13 +1021,17 @@
     sound.gulp();
     await wait(520);
     svg.classList.remove('swallow');
+    if (el === giftCard) { giftBack(); await wait(400); }
     state = 'idle';
   }
 
   btn.addEventListener('click', poke);
-  overlay.addEventListener('click', dismiss);
+  giftBtn.addEventListener('click', openGift);
+  overlay.addEventListener('click', (e) => { if (!e.target.closest('a')) dismiss(); });
   addEventListener('keydown', (e) => {
-    if (state === 'showing' && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); dismiss(); }
+    if (state !== 'showing') return;
+    const onLink = document.activeElement === giftLink;
+    if (e.key === 'Escape' || (!onLink && (e.key === 'Enter' || e.key === ' '))) { e.preventDefault(); dismiss(); }
   });
 })();
 </script>
